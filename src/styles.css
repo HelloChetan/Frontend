@@ -1,0 +1,37 @@
+/* You can add global styles to this file, and also import other style files */
+@import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
+
+.body{
+    background: #246bb1;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Light mode (default) */
+body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Dark mode */
+body.dark-mode {
+  background-color: #121212e7;
+  color: #ffffffad;
+}
+
+/* Example: apply to cards or forms */
+.card, .form-container {
+  background-color: #f9f9f9;
+  color: #000;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+body.dark-mode .card,
+body.dark-mode .form-container {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+

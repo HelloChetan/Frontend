@@ -1,0 +1,78 @@
+<!-- <h1>Hello Form Student Component</h1> -->
+<div class="container mt-5 ">
+  
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form-container" >
+    <h2 class="mb-4">Student Registration Form</h2>
+    <div class="form-group mb-3">
+      <label for="name" class="form-label">Student Name</label>
+      <input type="text" class="form-control" id="name" formControlName="name" maxlength="100" required
+        placeholder="Enter Name">
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="city" class="form-label">City</label>
+      <select class="form-select" id="city" formControlName="city" required>
+        <option *ngFor="let c of cities" [value]="c">{{c}}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="address" class="form-label">Address</label>
+      <textarea class="form-control" id="address" formControlName="address" rows="3" required
+        placeholder="Enter address"></textarea>
+    </div>
+
+    <div class="form-group mb-3">
+      <label for="birth_date" class="form-label">Birth Date</label>
+      <input type="date" class="form-control" id="birth_date" formControlName="birth_date" required>
+    </div>
+
+    <div class="form-check mb-3">
+      <input type="checkbox" class="form-check-input" id="is_active" formControlName="is_active">
+      <label class="form-check-label" for="is_active">Is Active</label>
+    </div>
+
+    <div class="button-form d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Submit</button>
+      <button type="button" class="btn btn-info" (click)="toggleStudentList()">
+        {{ showStudentList ? 'Hide Students' : 'View Students' }} 
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="reset()">Reset</button>
+      <button type="button" class="btn btn-danger" (click)="cancel()">Cancel</button>
+    </div>
+</form>
+    <div *ngIf="showStudentList" class="mt-4">
+  <h4>Students List</h4>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>City</th>
+        <th>Address</th>
+        <th>Birth Date</th>
+        <th>Active</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.name }}</td>
+        <td>{{ student.city }}</td>
+        <td>{{ student.address }}</td>
+        <td>{{ student.birth_date }}</td>
+        <td>{{ student.is_active ? 'Yes' : 'No' }}</td>
+        <td>
+        <button type="button" class="btn btn-sm btn-primary me-2" (click)="editStudent(student)">
+          Edit
+        </button>
+        <button class="btn btn-sm btn-danger" (click)="deleteStudent(student)">
+          Delete
+        </button>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  
+</div>
+
+
